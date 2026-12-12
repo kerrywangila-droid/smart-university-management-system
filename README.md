@@ -122,3 +122,14 @@ Stop application traffic before a restore, verify the target database, and test 
 - Schedule PostgreSQL backups and test restoration.
 - Rotate all exposed passwords and API credentials.
 - Run Django and frontend tests before deployment.
+
+## GitHub Pages Deployment
+
+The React dashboard is deployed through `.github/workflows/deploy-github-pages.yml`.
+
+Before deployment:
+
+1. Create a public HTTPS Django backend.
+2. Set the GitHub repository variable `VITE_API_BASE_URL` to that backend URL.
+3. Enable GitHub Pages in repository Settings > Pages > Source > GitHub Actions.
+4. Push to `main` or run the `Deploy React dashboard to GitHub Pages` workflow manually.

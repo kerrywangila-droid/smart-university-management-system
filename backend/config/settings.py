@@ -97,11 +97,13 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
+    'https://kerrywangila-droid.github.io',
 ]
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',
+    'https://kerrywangila-droid.github.io',
 ]
 if NGROK_HOST:
     CSRF_TRUSTED_ORIGINS.append(f"https://{NGROK_HOST}")
