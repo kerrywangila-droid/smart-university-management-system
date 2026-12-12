@@ -97,7 +97,7 @@ Create a timestamped PostgreSQL backup:
 
 ```powershell
 cd backend
-powershell -ExecutionPolicy Bypass -File .\scripts\backup_database.ps1
+powershell -ExecutionPolicy Bypass -File .\maintenance\backup_database.ps1
 ```
 
 Backups are stored in the top-level `backups/` directory.
@@ -106,10 +106,27 @@ Restore to the configured database:
 
 ```powershell
 cd backend
-powershell -ExecutionPolicy Bypass -File .\scripts\restore_database.ps1 -BackupFile ..\backups\<backup-file>.sql
+powershell -ExecutionPolicy Bypass -File .\maintenance\restore_database.ps1 -BackupFile ..\backups\<backup-file>.sql
 ```
 
 Stop application traffic before a restore, verify the target database, and test restores regularly. Store backups outside the application server and restrict them to authorized administrators.
+
+A restore was verified successfully in an isolated `smart_university_restore_test` PostgreSQL database. The restored backup contained:
+
+- 1 student
+- 2 fee records
+- 8 payment records
+
+### Public callback check
+
+After starting the backend and public callback tunnel, run:
+
+```powershell
+cd backend
+powershell -ExecutionPolicy Bypass -File .\maintenance\check_public_callback.ps1
+```
+
+The check should confirm that the public callback is reachable and that an invalid callback token is rejected with HTTP 403.
 
 ## Production Checklist
 

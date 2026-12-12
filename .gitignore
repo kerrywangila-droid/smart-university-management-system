@@ -10,8 +10,8 @@ frontend/dist/
 backend/.venv/
 backend/venv*/
 backend/Lib/
-backend/Scripts/
 backend/Include/
+backend/Scripts/
 backend/pyvenv.cfg
 __pycache__/
 *.pyc

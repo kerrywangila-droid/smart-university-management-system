@@ -31,3 +31,5 @@ Do not commit `.env`, database backups, or credential exports.
 - Restrict callback network exposure to the callback route.
 - Monitor failed callback authentication and repeated duplicate attempts.
 - Rotate Daraja and database credentials if they may have been exposed.
+- Rotate Daraja consumer key, consumer secret, passkey, Django secret, callback token, and database password before production use.
+- The development Daraja values and database password must not be reused in production.

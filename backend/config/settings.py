@@ -39,8 +39,11 @@ NGROK_HOST = os.getenv('NGROK_HOST')
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv(
     'DJANGO_SECRET_KEY',
-    'django-development-only-key-change-before-production',
 )
+if not SECRET_KEY:
+    if os.getenv('DJANGO_DEBUG', 'True').lower() not in ('1', 'true', 'yes'):
+        raise RuntimeError('DJANGO_SECRET_KEY is required when DJANGO_DEBUG=False')
+    SECRET_KEY = 'django-development-only-key-change-before-production'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
@@ -99,6 +102,10 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:5173',
     'https://kerrywangila-droid.github.io',
 ]
+for origin in os.getenv('CORS_ALLOWED_ORIGINS', '').split(','):
+    origin = origin.strip()
+    if origin:
+        CORS_ALLOWED_ORIGINS.append(origin)
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
@@ -107,6 +114,10 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 if NGROK_HOST:
     CSRF_TRUSTED_ORIGINS.append(f"https://{NGROK_HOST}")
+for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(','):
+    origin = origin.strip()
+    if origin:
+        CSRF_TRUSTED_ORIGINS.append(origin)
 
 SESSION_COOKIE_SECURE = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() in ('1', 'true', 'yes')
 CSRF_COOKIE_SECURE = os.getenv('CSRF_COOKIE_SECURE', 'False').lower() in ('1', 'true', 'yes')
