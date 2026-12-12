@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Students</title>
+</head>
+<body>
+
+    <h1>Student Search</h1>
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search by name or registration number" value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search Results:</h2>
+    <ul>
+        {% for student in students %}
+            <li>
+                {{ student.registration_number }} - {{ student.first_name }} {{ student.last_name }} - {{ student.email }}
+            </li>
+        {% empty %}
+            <li>No students found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,20 @@
+#python
+__pycache__/
+*.pyc
+venv/
+venv313/
+.env
+*.sqlite3
+
+#Django
+staticfiles/
+media/
+
+#React
+node_modules/
+dist/
+
+# VS Code
+.vscode/
+.django-stub-gen/
+.vscode/

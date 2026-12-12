@@ -1,0 +1,8 @@
+# Local Python environment and secrets
+venv*/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+db.sqlite3
